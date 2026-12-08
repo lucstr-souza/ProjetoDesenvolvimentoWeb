@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ item.livro.titulo }} · Estante{% endblock %}
+
+{% block content %}
+<div class="detail-head">
+  <div class="detail-cover">
+    {% if item.livro.capa_url %}
+      <img src="{{ item.livro.capa_url }}" alt="Capa do livro {{ item.livro.titulo }}">
+    {% else %}
+      <span aria-hidden="true">▤</span>
+    {% endif %}
+  </div>
+
+  <div>
+    <span class="status {{ item.status_leitura }}">{{ item.get_status_leitura_display }}</span>
+    <h1>{{ item.livro.titulo }}</h1>
+    <p class="muted">
+      {{ item.livro.autor }} · 
+      {{ item.livro.ano_publicacao|default:'Ano não informado' }} · 
+      {{ item.livro.num_paginas|default:'?' }} páginas
+    </p>
+
+    {% with progresso=item.progresso|default:0 %}
+      <div 
+        class="progress large" 
+        role="progressbar" 
+        aria-valuenow="{{ progresso }}" 
+        aria-valuemin="0" 
+        aria-valuemax="100"
+      >
+      <i style="--progresso: {{ progresso }}%;"></i>
+      </div>
+      <p>{{ item.paginas_lidas }} de {{ item.livro.num_paginas|default:'?' }} páginas · {{ progresso }}%</p>
+    {% endwith %}
+
+    <div class="action-buttons">
+      <a class="btn secondary" href="{% url 'book_update' item.pk %}">Editar</a>
+      <a class="btn danger-outline" href="{% url 'book_delete' item.pk %}">Excluir</a>
+    </div>
+  </div>
+</div>
+
+<div class="two-col">
+  <section class="panel" aria-labelledby="heading-registrar">
+    <h2 id="heading-registrar">Registrar sessão de leitura</h2>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if session_form.non_field_errors %}
+        <div class="form-errors">
+          {{ session_form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      {% for field in session_form %}
+        <div class="field-group">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}
+            <small class="help-text">{{ field.help_text }}</small>
+          {% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn">Registrar sessão</button>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="heading-historico">
+    <h2 id="heading-historico">Histórico de sessões</h2>
+
+    {% for s in sessoes %}
+      <div class="history-row">
+        <b>{{ s.data_sessao|date:'d/m/Y' }}</b>
+        <span>{{ s.paginas_lidas }} páginas</span>
+        <span>{% if s.tempo_minutos %}{{ s.tempo_minutos }} min{% else %}—{% endif %}</span>
+      </div>
+    {% empty %}
+      <p class="muted">Nenhuma sessão registrada.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

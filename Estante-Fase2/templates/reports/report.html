@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatórios · Estante{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">SEU HÁBITO EM NÚMEROS</div>
+    <h1>Relatório de leituras ({{ ano }})</h1>
+    <p class="muted">Indicadores da sua biblioteca pessoal.</p>
+  </div>
+  <div>
+    <a class="btn secondary" href="{% url 'export_csv' %}?ano={{ ano }}">Exportar CSV</a>
+    <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+  </div>
+</div>
+
+<form class="filters" method="get">
+  <label for="ano">Ano</label>
+  <input id="ano" type="number" name="ano" value="{{ ano }}" min="2000" max="3000">
+  <button type="submit" class="btn">Aplicar</button>
+</form>
+
+<div class="stats report-stats">
+  <article><b>{{ stats.total }}</b><span>Livros na biblioteca</span></article>
+  <article><b>{{ stats.lidos }}</b><span>Lidos em {{ ano }}</span></article>
+  <article><b>{{ stats.lendo }}</b><span>Em andamento</span></article>
+  <article><b>{{ stats.abandonados }}</b><span>Abandonados</span></article>
+  <article><b>{{ stats.media|floatformat:1|default:'—' }}</b><span>Média das notas ({{ ano }})</span></article>
+  <article><b>{{ stats.paginas }}</b><span>Páginas lidas em {{ ano }}</span></article>
+  <article><b>{{ stats.sessoes }}</b><span>Sessões em {{ ano }}</span></article>
+  <article><b>{{ stats.concluidos_ano }}</b><span>Concluídos em {{ ano }}</span></article>
+</div>
+
+<section class="panel">
+  <h2>Livros concluídos em {{ ano }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Autor</th>
+          <th>Status</th>
+          <th>Nota</th>
+          <th>Páginas lidas</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in itens %}
+          <tr>
+            <td>{{ item.livro.titulo }}</td>
+            <td>{{ item.livro.autor }}</td>
+            <td>{{ item.get_status_leitura_display }}</td>
+            <td>{{ item.nota|default:'—' }}</td>
+            <td>{{ item.paginas_lidas }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">Nenhum livro concluído em {{ ano }}.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

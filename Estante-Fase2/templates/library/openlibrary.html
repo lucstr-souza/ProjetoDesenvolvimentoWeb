@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Pesquisar livros · Estante{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">CATÁLOGO OPEN LIBRARY</div>
+    <h1>Pesquisar livros</h1>
+    <p class="muted">Busque obras na Open Library e importe os dados direto para a sua estante.</p>
+  </div>
+</div>
+
+<form class="search-bar" method="get">
+  <input name="q" value="{{ q }}" placeholder="Digite o título, autor ou ISBN...">
+  <button type="submit" class="btn">Pesquisar</button>
+</form>
+
+{% if error %}
+  <div class="message error">{{ error }}</div>
+{% endif %}
+
+<div class="results">
+  {% for book in results %}
+    <article class="result panel">
+      {% if book.capa_url %}
+        <img src="{{ book.capa_url }}" alt="Capa de {{ book.titulo }}">
+      {% else %}
+        <div class="mini-cover">▤</div>
+      {% endif %}
+
+      <div>
+        <b>{{ book.titulo }}</b>
+        <p class="muted">
+          {{ book.autor|default:'Autor não informado' }} ·
+          {{ book.ano_publicacao|default:'Ano não informado' }}
+        </p>
+        <small>{{ book.num_paginas|default:'?' }} páginas</small>
+        <p>
+          <a
+            class="btn secondary"
+            href="{% url 'book_create' %}?titulo={{ book.titulo|urlencode }}&autor={{ book.autor|urlencode }}&ano_publicacao={{ book.ano_publicacao|urlencode }}&num_paginas={{ book.num_paginas|urlencode }}&capa_url={{ book.capa_url|urlencode }}&open_library_id={{ book.open_library_id|urlencode }}"
+          >
+            Cadastrar dados manualmente
+          </a>
+        </p>
+      </div>
+    </article>
+  {% empty %}
+    {% if q and not error %}
+      <p class="muted">Nenhum resultado encontrado. Tente outro termo ou faça o cadastro manual.</p>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

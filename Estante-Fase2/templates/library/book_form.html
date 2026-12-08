@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} · Estante{% endblock %}
+
+{% block content %}
+<div class="narrow">
+  <div class="eyebrow">BIBLIOTECA PESSOAL</div>
+  <h1>{{ titulo }}</h1>
+  <p class="muted">Preencha os dados da obra. Você pode revisar todas as informações antes de salvar.</p>
+
+  <form method="post" class="panel form-panel" novalidate>
+    {% csrf_token %}
+
+    <h2>Informações do livro</h2>
+    {{ book_form.non_field_errors }}
+    {% for field in book_form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+
+    <hr>
+
+    <h2>Minha leitura</h2>
+    {{ item_form.non_field_errors }}
+    {% for field in item_form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+
+    <button type="submit" class="btn full">Salvar na biblioteca</button>
+  </form>
+
+  <p><a href="{% url 'library_list' %}">← Voltar à biblioteca</a></p>
+</div>
+{% endblock %}

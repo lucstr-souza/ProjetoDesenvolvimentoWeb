@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-label="Estante">
+  <title>Estante — logotipo</title>
+
+  <rect x="4" y="4" width="92" height="92" rx="20" fill="#1F4D3F"/>
+  <rect x="24" y="24" width="12" height="52" rx="2" fill="#FAF5EA"/>
+  <rect x="40" y="18" width="12" height="58" rx="2" fill="#C8553D"/>
+  <rect x="56" y="28" width="12" height="48" rx="2" fill="#D9A441"/>
+  <rect x="70" y="22" width="10" height="54" rx="2" transform="rotate(-6 70 76)" fill="#FAF5EA"/>
+
+
+  <text x="114" y="66" font-family="Fraunces, Georgia, serif" font-size="48" font-weight="700" fill="#1F4D3F">
+    Estante
+  </text>
+</svg>

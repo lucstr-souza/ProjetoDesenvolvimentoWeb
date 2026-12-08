@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}Remover {{ item.livro.titulo }} · Estante{% endblock %}
+
+{% block content %}
+<div class="narrow panel">
+  <h1>Remover livro?</h1>
+  <p>
+    Deseja remover <b>{{ item.livro.titulo }}</b> da sua biblioteca? O histórico de sessões associado também será removido.
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn danger">Confirmar exclusão</button>
+    <a class="btn secondary" href="{% url 'book_detail' item.pk %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar · Estante{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">SUA BIBLIOTECA PESSOAL</div>
+  <h1>Que bom ter você de volta.</h1>
+  <p class="muted">Entre para continuar acompanhando suas leituras.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.username.id_for_label }}">E-mail</label>
+    {{ form.username }}
+    {{ form.username.errors }}
+
+    <label for="{{ form.password.id_for_label }}">Senha</label>
+    {{ form.password }}
+    {{ form.password.errors }}
+
+    <button type="submit" class="btn full">Entrar</button>
+  </form>
+
+  <p class="muted center">Ainda não tem conta? <a href="{% url 'signup' %}">Criar cadastro</a></p>
+</section>
+{% endblock %}

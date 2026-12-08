@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Estante{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% url 'dashboard' %}">
+      <img class="brand-logo" src="{% static 'images/logo.svg' %} ?" alt="Estante — sua biblioteca, seu ritmo">
+    </a>
+
+    {% if user.is_authenticated %}
+      <nav>
+        <a href="{% url 'dashboard' %}">Painel</a>
+        <a href="{% url 'library_list' %}">Biblioteca</a>
+        <a href="{% url 'openlibrary_search' %}">Pesquisar livros</a>
+        <a href="{% url 'goal_manage' %}">Meta anual</a>
+        <a href="{% url 'report' %}">Relatórios</a>
+        <a href="{% url 'swagger-ui' %}">API</a>
+      </nav>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-button">Sair</button>
+      </form>
+    {% endif %}
+  </header>
+
+  <main class="container">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Estante · Sua biblioteca, seu ritmo.</footer>
+</body>
+
+</html>

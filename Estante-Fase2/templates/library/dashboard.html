@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Painel · Estante{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">SEU CANTINHO DE LEITURA</div>
+    <h1>Olá, {{ user.nome|default:user.email }}!</h1>
+    <p class="muted">Um livro de cada vez. Veja como está sua jornada.</p>
+  </div>
+  <a class="btn" href="{% url 'book_create' %}">＋ Adicionar livro</a>
+</div>
+
+<div class="stats">
+  <article><b>{{ stats.total }}</b><span>Na biblioteca</span></article>
+  <article><b>{{ stats.lidos }}</b><span>Livros lidos</span></article>
+  <article><b>{{ stats.lendo }}</b><span>Em andamento</span></article>
+  <article><b>{{ stats.paginas }}</b><span>Páginas lidas</span></article>
+</div>
+
+<div class="two-col">
+  <section class="panel">
+    <div class="section-head">
+      <h2>Continue de onde parou</h2>
+      <a href="{% url 'library_list' %}">Ver biblioteca →</a>
+    </div>
+
+    {% for item in em_leitura %}
+      <a class="reading-row" href="{% url 'book_detail' item.pk %}">
+        <div class="mini-cover">▤</div>
+        <div>
+          <b>{{ item.livro.titulo }}</b>
+          <span>{{ item.livro.autor }}</span>
+          <div class="progress">
+            <i style="--progresso: {{ item.progresso|default:0 }}%;"></i>
+          </div>
+          <small>{{ item.paginas_lidas }} / {{ item.livro.num_paginas|default:'?' }} páginas · {{ item.progresso }}%</small>
+        </div>
+      </a>
+    {% empty %}
+      <p class="muted">Nenhuma leitura em andamento. Que tal começar um livro?</p>
+    {% endfor %}
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <h2>Meta de {{ goal.ano|default:'hoje' }}</h2>
+      <a href="{% url 'goal_manage' %}">Configurar →</a>
+    </div>
+
+    {% if goal %}
+      <div class="goal-number">
+        {{ goal.concluidos }} <small>/ {{ goal.qtd_livros_objetivo }} livros</small>
+      </div>
+      <div class="progress large">
+        <i style="--progresso: {{ goal.progresso|default:0 }}%;"></i>
+      </div>
+      <p class="muted">{{ goal.progresso }}% da meta concluída</p>
+    {% else %}
+      <p class="muted">Você ainda não definiu uma meta anual.</p>
+      <a class="btn secondary" href="{% url 'goal_manage' %}">Definir minha meta</a>
+    {% endif %}
+
+    <hr>
+    <p><b>{{ stats.sessoes }}</b> sessões de leitura registradas</p>
+    <p><b>{{ stats.abandonados }}</b> livros abandonados</p>
+  </section>
+</div>
+{% endblock %}
+

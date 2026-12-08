@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Minha biblioteca · Estante{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="eyebrow">SUA COLEÇÃO</div>
+    <h1>Minha biblioteca</h1>
+    <p class="muted">Todos os livros que fazem parte da sua estante.</p>
+  </div>
+  <a class="btn" href="{% url 'book_create' %}">＋ Adicionar livro</a>
+</div>
+
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Buscar por título ou autor">
+
+  <select name="status">
+    <option value="">Todos os status</option>
+    {% for val, label in statuses %}
+      <option value="{{ val }}" {% if status == val %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+
+  <input name="genero" value="{{ genero }}" placeholder="Gênero">
+
+  <select name="nota">
+    <option value="">Todas as notas</option>
+    {% for n in '12345' %}
+      <option value="{{ n }}" {% if nota == n %}selected{% endif %}>{{ n }} estrelas</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit" class="btn">Filtrar</button>
+</form>
+
+<div class="book-grid">
+  {% for item in itens %}
+    <a class="book-card" href="{% url 'book_detail' item.pk %}">
+      <div class="cover">
+        {% if item.livro.capa_url %}
+          <img src="{{ item.livro.capa_url }}" alt="Capa de {{ item.livro.titulo }}">
+        {% else %}
+          <span>▤</span>
+        {% endif %}
+      </div>
+
+      <div class="book-info">
+        <span class="status {{ item.status_leitura }}">{{ item.get_status_leitura_display }}</span>
+        <b>{{ item.livro.titulo }}</b>
+        <small>{{ item.livro.autor }}</small>
+        <span class="stars">
+          {% if item.nota %}{{ item.nota }} ★{% else %}Sem avaliação{% endif %}
+        </span>
+      </div>
+    </a>
+  {% empty %}
+    <div class="empty panel">
+      <h2>Sua estante está esperando o primeiro livro.</h2>
+      <p class="muted">Adicione um livro manualmente ou pesquise na Open Library.</p>
+      <a class="btn" href="{% url 'openlibrary_search' %}">Pesquisar livros</a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

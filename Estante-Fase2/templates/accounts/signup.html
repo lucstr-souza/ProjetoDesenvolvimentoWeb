@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar conta · Estante{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+  <div class="eyebrow">COMECE SUA JORNADA</div>
+  <h1>Crie sua estante.</h1>
+  <p class="muted">Organize seus livros e acompanhe seu ritmo.</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {{ field.errors }}
+    {% endfor %}
+
+    <button type="submit" class="btn full">Criar conta</button>
+  </form>
+
+  <p class="muted center">Já possui conta? <a href="{% url 'login' %}">Entrar</a></p>
+</section>
+{% endblock %}
